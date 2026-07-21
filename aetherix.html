@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aetherix ($AETX) — The Aether Layer of Robinhood Chain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0f0e24;
+    --void-deep:#0a0918;
+    --twilight:#201a47;
+    --twilight-soft:#2a2359;
+    --gold:#e8c77e;
+    --gold-dim:#a98f57;
+    --cyan:#6fe3d6;
+    --starlight:#f5f2ff;
+    --muted:#9691c4;
+    --line: rgba(245,242,255,0.09);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -5%, rgba(232,199,126,0.10), transparent 60%),
+      radial-gradient(ellipse 700px 600px at 100% 10%, rgba(111,227,214,0.08), transparent 55%),
+      var(--void);
+    color:var(--starlight);
+    font-family:'Space Grotesk', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:0.6em;
+  }
+  .eyebrow::before{
+    content:"";
+    width:14px; height:1px;
+    background:var(--gold);
+    display:inline-block;
+  }
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:500; line-height:1.05;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  section{position:relative;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,9,24,0.72);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; max-width:1180px; margin:0 auto;
+  }
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Fraunces', serif; font-size:1.2rem; font-weight:600; letter-spacing:0.01em;}
+  .logo .glyph{
+    width:30px; height:30px; border-radius:50%;
+    border:1px solid var(--gold-dim);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-style:italic; color:var(--gold); font-size:1rem;
+  }
+  .navlinks{display:flex; gap:36px; font-size:0.88rem; color:var(--muted);}
+  .navlinks a:hover{color:var(--starlight);}
+  .navcta{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; letter-spacing:0.06em;
+    border:1px solid var(--gold-dim); color:var(--gold);
+    padding:9px 18px; border-radius:var(--radius);
+    transition:all .2s ease;
+  }
+  .navcta:hover{background:var(--gold); color:var(--void-deep); border-color:var(--gold);}
+  .navmobile{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 60px;
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    align-items:center;
+    gap:20px;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5vw, 4.4rem);
+    margin:20px 0 22px;
+    color:var(--starlight);
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--gold); font-weight:400;
+  }
+  .hero p.lede{
+    font-size:1.08rem; line-height:1.65; color:var(--muted);
+    max-width:480px; margin-bottom:34px;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:38px;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:0.82rem; letter-spacing:0.05em;
+    padding:14px 26px; border-radius:var(--radius);
+    display:inline-flex; align-items:center; gap:10px;
+    transition:all .2s ease;
+  }
+  .btn-primary{background:var(--gold); color:var(--void-deep); font-weight:600;}
+  .btn-primary:hover{background:var(--starlight);}
+  .btn-ghost{border:1px solid var(--line); color:var(--starlight);}
+  .btn-ghost:hover{border-color:var(--cyan); color:var(--cyan);}
+
+  .contract-line{
+    font-family:'IBM Plex Mono', monospace; font-size:0.76rem; color:var(--muted);
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+  .contract-line .addr{color:var(--cyan); border-bottom:1px dashed rgba(111,227,214,0.35); padding-bottom:1px;}
+
+  /* orbital signature */
+  .orbital{
+    position:relative; width:100%; aspect-ratio:1/1; max-width:480px; margin:0 auto;
+  }
+  .orbital svg{width:100%; height:100%; overflow:visible;}
+  .ring{transform-origin:center; fill:none;}
+  .ring1{stroke:rgba(232,199,126,0.35); stroke-width:1; animation:spin 46s linear infinite;}
+  .ring2{stroke:rgba(111,227,214,0.28); stroke-width:1; animation:spin 32s linear infinite reverse;}
+  .ring3{stroke:rgba(245,242,255,0.14); stroke-width:1; animation:spin 68s linear infinite;}
+  .node{filter:drop-shadow(0 0 6px currentColor);}
+  .core-label{font-family:'Fraunces', serif; font-style:italic; font-size:34px; fill:var(--gold);}
+  @keyframes spin{from{transform:rotate(0deg);} to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion: reduce){
+    .ring1,.ring2,.ring3{animation:none;}
+  }
+
+  /* ---------- STAT STRIP ---------- */
+  .stat-strip{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background:var(--void-deep);
+  }
+  .stat-strip .wrap{
+    display:grid; grid-template-columns:repeat(4,1fr);
+  }
+  .stat{
+    padding:28px 24px; border-right:1px solid var(--line);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .label{font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-bottom:8px;}
+  .stat .value{font-family:'IBM Plex Mono', monospace; font-size:1.3rem; color:var(--starlight);}
+  .stat .value.up{color:var(--cyan);}
+  .stat-note{font-family:'IBM Plex Mono', monospace; font-size:0.68rem; color:var(--muted); text-align:center; padding:10px 0; letter-spacing:0.04em;}
+
+  /* ---------- ABOUT ---------- */
+  .about{padding:110px 0; display:grid; grid-template-columns:0.8fr 1.2fr; gap:60px;}
+  .about h2{font-size:clamp(2rem,3.4vw,2.8rem); margin:16px 0 22px;}
+  .about-copy{color:var(--muted); font-size:1rem; line-height:1.75; max-width:520px;}
+  .about-copy strong{color:var(--starlight); font-weight:600;}
+  .pillars{display:flex; flex-direction:column; gap:0; border-top:1px solid var(--line);}
+  .pillar{
+    padding:26px 0; border-bottom:1px solid var(--line);
+    display:grid; grid-template-columns:60px 1fr; gap:20px; align-items:start;
+  }
+  .pillar .mark{font-family:'Fraunces', serif; font-style:italic; font-size:1.6rem; color:var(--gold);}
+  .pillar h3{font-size:1.15rem; font-weight:500; margin-bottom:6px; font-family:'Space Grotesk', sans-serif;}
+  .pillar p{color:var(--muted); font-size:0.92rem; line-height:1.6;}
+
+  /* ---------- TOKENOMICS ---------- */
+  .tokenomics{padding:100px 0; background:linear-gradient(180deg, transparent, rgba(32,26,71,0.35), transparent);}
+  .tok-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:60px; align-items:center; margin-top:50px;}
+  .tok-chart{position:relative;}
+  .tok-list{display:flex; flex-direction:column; gap:0;}
+  .tok-row{
+    display:grid; grid-template-columns:24px 1fr auto; align-items:center; gap:16px;
+    padding:16px 0; border-bottom:1px solid var(--line);
+  }
+  .swatch{width:10px; height:10px; border-radius:50%;}
+  .tok-row .name{font-size:0.98rem;}
+  .tok-row .pct{font-family:'IBM Plex Mono', monospace; color:var(--muted); font-size:0.9rem;}
+  .supply-note{margin-top:26px; font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--muted);}
+
+  /* ---------- ROADMAP ---------- */
+  .roadmap{padding:110px 0;}
+  .ascents{margin-top:56px; position:relative;}
+  .ascents::before{
+    content:""; position:absolute; left:11px; top:6px; bottom:6px; width:1px;
+    background:linear-gradient(180deg, var(--gold), rgba(111,227,214,0.4));
+  }
+  .ascent{
+    position:relative; padding-left:52px; padding-bottom:52px;
+  }
+  .ascent:last-child{padding-bottom:0;}
+  .ascent::before{
+    content:""; position:absolute; left:5px; top:4px; width:13px; height:13px;
+    border-radius:50%; background:var(--void); border:2px solid var(--gold);
+  }
+  .ascent .roman{font-family:'IBM Plex Mono', monospace; font-size:0.75rem; color:var(--cyan); letter-spacing:0.1em; margin-bottom:8px;}
+  .ascent h3{font-size:1.4rem; margin-bottom:8px;}
+  .ascent p{color:var(--muted); max-width:560px; line-height:1.65; font-size:0.95rem;}
+  .ascent .when{font-family:'IBM Plex Mono', monospace; font-size:0.75rem; color:var(--muted); float:right; margin-top:4px;}
+
+  /* ---------- HOW TO BUY ---------- */
+  .buy{padding:100px 0; background:var(--void-deep); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .buy-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:50px; background:var(--line);}
+  .buy-step{background:var(--void-deep); padding:36px 30px;}
+  .buy-step .num{font-family:'Fraunces', serif; font-style:italic; font-size:2.2rem; color:var(--gold); display:block; margin-bottom:18px;}
+  .buy-step h3{font-size:1.1rem; margin-bottom:10px; font-weight:500;}
+  .buy-step p{color:var(--muted); font-size:0.9rem; line-height:1.6;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:70px 0 40px;}
+  .footer-top{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:30px; padding-bottom:40px; border-bottom:1px solid var(--line);}
+  .footer-links{display:flex; gap:40px; flex-wrap:wrap;}
+  .footer-col h4{font-family:'IBM Plex Mono', monospace; font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-bottom:14px;}
+  .footer-col a{display:block; font-size:0.92rem; color:var(--starlight); margin-bottom:10px; opacity:0.85;}
+  .footer-col a:hover{color:var(--gold); opacity:1;}
+  .disclaimer{
+    margin-top:34px; font-size:0.76rem; line-height:1.7; color:var(--muted);
+    max-width:900px;
+  }
+  .footer-bottom{display:flex; justify-content:space-between; margin-top:28px; font-family:'IBM Plex Mono', monospace; font-size:0.75rem; color:var(--muted); flex-wrap:wrap; gap:10px;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .navlinks{display:none;}
+    .hero{grid-template-columns:1fr; padding-top:60px;}
+    .orbital{order:-1; max-width:320px; margin-bottom:20px;}
+    .about, .tok-grid{grid-template-columns:1fr;}
+    .stat-strip .wrap{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(2){border-right:none;}
+    .buy-grid{grid-template-columns:1fr;}
+    .footer-top{flex-direction:column;}
+  }
+
+  :focus-visible{outline:2px solid var(--cyan); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><span class="glyph">Æ</span> Aetherix</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#tokenomics">Tokenomics</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#buy">How to Buy</a>
+    </div>
+    <a class="navcta" href="#buy">Get $AETX</a>
+  </nav>
+</header>
+
+<section class="hero wrap">
+  <div>
+    <div class="eyebrow">Native to Robinhood Chain</div>
+    <h1>The current that moves<br><em>above</em> the market.</h1>
+    <p class="lede">Aetherix ($AETX) is the settlement and rewards layer built for Robinhood Chain — designed to make trading, staking, and governance feel like one continuous motion instead of three separate apps.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#buy">Get $AETX →</a>
+      <a class="btn btn-ghost" href="#tokenomics">View Tokenomics</a>
+    </div>
+    <div class="contract-line">
+      <span>Chain: Robinhood Chain</span>
+      <span>·</span>
+      <span>Contract: <span class="addr">0xAE7H...9F3X</span></span>
+    </div>
+  </div>
+
+  <div class="orbital">
+    <svg viewBox="0 0 400 400">
+      <circle class="ring ring1" cx="200" cy="200" r="180"/>
+      <circle class="ring ring2" cx="200" cy="200" r="135"/>
+      <circle class="ring ring3" cx="200" cy="200" r="90"/>
+      <circle class="node" cx="200" cy="20" r="4" fill="#e8c77e" style="color:#e8c77e"/>
+      <circle class="node" cx="335" cy="200" r="3.5" fill="#6fe3d6" style="color:#6fe3d6"/>
+      <circle class="node" cx="200" cy="110" r="3" fill="#f5f2ff" style="color:#f5f2ff"/>
+      <text x="200" y="212" text-anchor="middle" class="core-label">Æ</text>
+    </svg>
+  </div>
+</section>
+
+<div class="stat-strip">
+  <div class="wrap">
+    <div class="stat">
+      <div class="label">Price</div>
+      <div class="value">$0.0142</div>
+    </div>
+    <div class="stat">
+      <div class="label">24h Change</div>
+      <div class="value up">+6.3%</div>
+    </div>
+    <div class="stat">
+      <div class="label">Market Cap</div>
+      <div class="value">$14.2M</div>
+    </div>
+    <div class="stat">
+      <div class="label">Circulating Supply</div>
+      <div class="value">1.0B $AETX</div>
+    </div>
+  </div>
+  <div class="stat-note">Illustrative figures for preview purposes — connect a live price feed before launch.</div>
+</div>
+
+<section class="about wrap" id="about">
+  <div>
+    <div class="eyebrow">What is Aetherix</div>
+    <h2>One token,<br>three motions.</h2>
+  </div>
+  <div>
+    <p class="about-copy">In classical thought, aether was the fifth element — the medium that filled the space between the visible and the possible. <strong>$AETX plays the same role on Robinhood Chain:</strong> it's the medium connecting trading activity, staked capital, and community governance into a single, legible system.</p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="mark">01</div>
+        <div>
+          <h3>Trade</h3>
+          <p>Pay reduced network fees on Robinhood Chain when routing swaps through $AETX-paired pools.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="mark">02</div>
+        <div>
+          <h3>Stake</h3>
+          <p>Lock $AETX to secure the ecosystem's liquidity pools and earn a share of network fee revenue.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="mark">03</div>
+        <div>
+          <h3>Govern</h3>
+          <p>Vote on treasury allocation, listing proposals, and protocol parameters through the Aetherix DAO.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tokenomics wrap" id="tokenomics">
+  <div class="eyebrow">Tokenomics</div>
+  <h2 style="font-size:clamp(2rem,3.4vw,2.8rem); margin-top:16px;">A fixed supply, held in orbit.</h2>
+
+  <div class="tok-grid">
+    <div class="tok-chart">
+      <svg viewBox="0 0 240 240" style="width:100%; max-width:340px;">
+        <circle cx="120" cy="120" r="100" fill="none" stroke="rgba(245,242,255,0.08)" stroke-width="20"/>
+        <!-- 40% community -->
+        <circle cx="120" cy="120" r="100" fill="none" stroke="#e8c77e" stroke-width="20"
+          stroke-dasharray="251 628" stroke-dashoffset="0" transform="rotate(-90 120 120)"/>
+        <!-- 20% liquidity -->
+        <circle cx="120" cy="120" r="100" fill="none" stroke="#6fe3d6" stroke-width="20"
+          stroke-dasharray="126 628" stroke-dashoffset="-251" transform="rotate(-90 120 120)"/>
+        <!-- 15% treasury -->
+        <circle cx="120" cy="120" r="100" fill="none" stroke="#9691c4" stroke-width="20"
+          stroke-dasharray="94 628" stroke-dashoffset="-377" transform="rotate(-90 120 120)"/>
+        <!-- 15% team -->
+        <circle cx="120" cy="120" r="100" fill="none" stroke="#4d4590" stroke-width="20"
+          stroke-dasharray="94 628" stroke-dashoffset="-471" transform="rotate(-90 120 120)"/>
+        <!-- 10% partners -->
+        <circle cx="120" cy="120" r="100" fill="none" stroke="#f5f2ff" stroke-width="20" opacity="0.5"
+          stroke-dasharray="63 628" stroke-dashoffset="-565" transform="rotate(-90 120 120)"/>
+        <text x="120" y="114" text-anchor="middle" class="core-label" style="font-size:22px;">1.0B</text>
+        <text x="120" y="136" text-anchor="middle" fill="#9691c4" font-family="IBM Plex Mono" font-size="10">TOTAL SUPPLY</text>
+      </svg>
+    </div>
+
+    <div>
+      <div class="tok-list">
+        <div class="tok-row"><span class="swatch" style="background:#e8c77e"></span><span class="name">Community &amp; Ecosystem</span><span class="pct">40%</span></div>
+        <div class="tok-row"><span class="swatch" style="background:#6fe3d6"></span><span class="name">Liquidity Provision</span><span class="pct">20%</span></div>
+        <div class="tok-row"><span class="swatch" style="background:#9691c4"></span><span class="name">Treasury</span><span class="pct">15%</span></div>
+        <div class="tok-row"><span class="swatch" style="background:#4d4590"></span><span class="name">Team &amp; Advisors <span style="opacity:.6">(24mo vesting)</span></span><span class="pct">15%</span></div>
+        <div class="tok-row"><span class="swatch" style="background:#f5f2ff; opacity:.6"></span><span class="name">Strategic Partners</span><span class="pct">10%</span></div>
+      </div>
+      <p class="supply-note">Fixed supply · no mint function · deployed on Robinhood Chain.</p>
+    </div>
+  </div>
+</section>
+
+<section class="roadmap wrap" id="roadmap">
+  <div class="eyebrow">Roadmap</div>
+  <h2 style="font-size:clamp(2rem,3.4vw,2.8rem); margin-top:16px;">Four ascents.</h2>
+
+  <div class="ascents">
+    <div class="ascent">
+      <div class="roman">ASCENT I <span class="when">Q3 2026</span></div>
+      <h3>Ignition</h3>
+      <p>Token generation event, initial liquidity seeded on Robinhood Chain DEXs, and formation of the founding community.</p>
+    </div>
+    <div class="ascent">
+      <div class="roman">ASCENT II <span class="when">Q4 2026</span></div>
+      <h3>Orbit</h3>
+      <p>Native Robinhood Chain listing, staking module goes live, and the governance forum opens for proposals.</p>
+    </div>
+    <div class="ascent">
+      <div class="roman">ASCENT III <span class="when">Q1 2027</span></div>
+      <h3>Convergence</h3>
+      <p>Cross-chain bridge deployment, strategic exchange partnerships, and expanded fee-sharing utility.</p>
+    </div>
+    <div class="ascent">
+      <div class="roman">ASCENT IV <span class="when">Q2 2027</span></div>
+      <h3>Zenith</h3>
+      <p>Full handoff to DAO governance, plus an ecosystem grants program for builders on Robinhood Chain.</p>
+    </div>
+  </div>
+</section>
+
+<section class="buy wrap" id="buy">
+  <div class="eyebrow">How to Buy</div>
+  <h2 style="font-size:clamp(2rem,3.4vw,2.8rem); margin-top:16px;">Three steps into orbit.</h2>
+
+  <div class="buy-grid">
+    <div class="buy-step">
+      <span class="num">01</span>
+      <h3>Set up your wallet</h3>
+      <p>Create or connect a wallet configured for Robinhood Chain.</p>
+    </div>
+    <div class="buy-step">
+      <span class="num">02</span>
+      <h3>Fund it</h3>
+      <p>Bridge ETH or USDC to Robinhood Chain to cover your swap and network fees.</p>
+    </div>
+    <div class="buy-step">
+      <span class="num">03</span>
+      <h3>Swap for $AETX</h3>
+      <p>Trade on a Robinhood Chain DEX using the official contract address above. Always verify before you sign.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="footer-top">
+    <div class="logo"><span class="glyph">Æ</span> Aetherix</div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Token</h4>
+        <a href="#about">About</a>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#roadmap">Roadmap</a>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <a href="#">X / Twitter</a>
+        <a href="#">Discord</a>
+        <a href="#">Telegram</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="#">Whitepaper</a>
+        <a href="#">Audit Report</a>
+        <a href="#buy">How to Buy</a>
+      </div>
+    </div>
+  </div>
+
+  <p class="disclaimer">Aetherix ($AETX) is a digital asset. Prices shown on this page are illustrative placeholders, not live market data. Cryptocurrency involves substantial risk, including possible loss of principal — nothing on this site is financial advice, and you should do your own research and consult a qualified advisor before buying, staking, or trading any token. "Robinhood Chain" references are used to describe intended network compatibility and do not imply endorsement by Robinhood.</p>
+
+  <div class="footer-bottom">
+    <span>© 2026 Aetherix. All rights reserved.</span>
+    <span>Built for Robinhood Chain</span>
+  </div>
+</footer>
+
+</body>
+</html>
